@@ -1,0 +1,92 @@
+{% extends 'crud/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Registration Form</h3>
+        </div>
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data" action="{% url 'edit_student' data.id %}">
+                {% csrf_token %}
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Enter name" required value="{{data.name}}">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="name@example.com" required value="{{data.email}}">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Gender</label>
+                        <select name="gender" class="form-select">
+                            <option value="M" {% if data.gender == 'M' %}selected{% endif %}>Male</option>
+                            <option value="F" {%if data.gender == 'F' %}selected{% endif %}>Female</option>
+                            <option value="O" {% if data.gender == 'O' %}>selected{% endif %}Others</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" name="dob" class="form-control" required value="{{ data.dob|date:'Y-m-d' }}">
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" name="phone_no" class="form-control" placeholder="+91..." value="{{data.phone_number}}">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">City</label>
+                    <select name="city" class="form-select">
+                        <option value="Bangalore" {% if data.city == 'Bangalore' %} selected {% endif %}>Bangalore</option>
+                        <option value="Chennai" {% if data.city == 'Chennai' %}selected {% endif %}>Chennai</option>
+                        <option value="Coimbatore" {%if data.city == 'Coimbatore' %} selected {% endif %}>Coimbatore</option>
+                        </select>
+                </div>
+
+               <div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Resume (Document)</label>
+        {% if data.resume %}
+            <div class="mb-2">
+                <small class="text-muted">Current file: </small>
+                <a href="{{ data.resume.url }}" class="btn btn-sm btn-outline-secondary" download>
+                    <i class="bi bi-download"></i> Download Existing Resume
+                </a>
+            </div>
+        {% endif %}
+        <input type="file" name="doc" class="form-control">
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Profile Photo</label>
+        {% if data.photo %}
+            <div class="mb-2">
+                <img src="{{ data.photo.url }}" alt="Profile" class="img-thumbnail" style="height: 60px;">
+                <small class="text-muted">Current Photo</small>
+            </div>
+        {% endif %}
+        <input type="file" name="photo" class="form-control" accept="image/*">
+    </div>
+</div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="desc" class="form-control" rows="3">{{data.description}}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
